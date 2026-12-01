@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import "../core/keycapColors.js" as KeycapColors
+import qs.DCommon.Widgets
 
 // One colour setting as a swatch: the circle *is* the value, so several related
 // colours fit in a single row instead of one row each. Clicking opens DMS's own
@@ -153,5 +154,5 @@ Item {
     readonly property string tooltipText: (root.description !== "" ? root.description : root.caption)
         + (root.description !== "" || root.caption !== "" ? "\n" : "") + root.value
 
-    DankTooltipV2 { id: tooltip }
+    DTooltipV2 { id: tooltip }
 }

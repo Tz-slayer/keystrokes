@@ -9,6 +9,7 @@ import qs.Widgets
 import qs.Services
 import qs.Modules.Plugins
 import "dms/widgets"
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -82,7 +83,7 @@ PluginComponent {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.spacingS
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: "settings"
                         buttonSize: 28
                         iconSize: 16
@@ -92,7 +93,7 @@ PluginComponent {
                         onClicked: PopoutService.openSettingsWithTab("plugins")
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: root.daemon?.enabled ? "visibility" : "visibility_off"
                         iconColor: root.daemon?.enabled ? Theme.primary : Theme.surfaceVariantText
                         buttonSize: 28
@@ -127,7 +128,7 @@ PluginComponent {
                         color: Theme.surfaceText
                     }
 
-                    DankDropdown {
+                    DDropdown {
                         width: parent.width
                         compactMode: true
                         enabled: !root.devicesScanning
@@ -153,7 +154,7 @@ PluginComponent {
                     spacing: Theme.spacingS
                     rowSpacing: Theme.spacingXS
 
-                    DankToggle {
+                    DToggle {
                         text: I18n.tr("Normal Keys")
                         onToggled: {
                             if (root.daemon)
@@ -169,7 +170,7 @@ PluginComponent {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         text: I18n.tr("Mouse Events")
                         onToggled: {
                             if (root.daemon)
@@ -180,7 +181,7 @@ PluginComponent {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         text: I18n.tr("Shortcuts")
                         onToggled: {
                             if (root.daemon)
@@ -191,7 +192,7 @@ PluginComponent {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         text: I18n.tr("macOS Symbols")
                         onToggled: {
                             if (root.daemon)
@@ -202,7 +203,7 @@ PluginComponent {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         text: I18n.tr("Held Modifiers")
                         onToggled: {
                             if (root.daemon)

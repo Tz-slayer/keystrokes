@@ -12,14 +12,14 @@ const pages = ['Settings.qml', path.join('settings', 'ParitySettings.qml')];
 // listed too, so the pages stay declarative.
 const ALLOWED = new Set([
   'Column', 'Row', 'Flow', 'Item', 'Timer', 'Connections',
-  'StyledText', 'DankButton', 'DankDropdown', 'DankToggle', 'DankIcon', 'DankTextField',
+  'StyledText', 'DButton', 'DDropdown', 'DToggle', 'DIcon', 'DTextField',
   'SettingsCard', 'SectionTitle', 'UsageGuide', 'PluginAbout', 'CopyBox',
   'ToggleSettingPlus', 'SelectionSettingPlus', 'SliderSettingPlus',
   'SettingRow', 'ValueSetting', 'ParitySettings',
   'ColorRow', 'ColorSwatch',
   'PluginSettings',
   // container/plumbing types a page may need around the rows
-  'Repeater', 'MouseArea', 'HoverHandler', 'DankTooltipV2',
+  'Repeater', 'MouseArea', 'HoverHandler', 'DTooltipV2',
 ]);
 
 function declaredComponents(source) {

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Settings whose value is a literal rather than a choice: keep Keyviz's
 // fractional numbers exactly as written, which is why this uses a plain field
@@ -101,7 +102,7 @@ SettingRow {
     }
     Component.onCompleted: Qt.callLater(load)
 
-    DankTextField {
+    DTextField {
         id: field
         width: parent.width
         onEditingFinished: root.commit()
@@ -117,7 +118,7 @@ SettingRow {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         visible: root.settingKey === "toggleShortcut"
         text: root.recording ? I18n.tr("Press shortcut · Esc cancels") : I18n.tr("Record Shortcut")
         onClicked: { root.recording = !root.recording; if (root.recording) root.forceActiveFocus(); }

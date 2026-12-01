@@ -7,6 +7,7 @@ import qs.Widgets
 import "dms/widgets"
 import "settings"
 import "core/keyStyle.js" as KeyStyle
+import qs.DCommon.Widgets
 
     PluginSettings {
         id: root
@@ -50,7 +51,7 @@ import "core/keyStyle.js" as KeyStyle
         if (outer) root.refreshingControls = false;
     }
 
-    // DankDropdown only speaks labels, so the palette name maps back to the
+    // DDropdown only speaks labels, so the palette name maps back to the
     // index KeyStyle.palette() takes.
     function paletteIndex(name) {
         for (let i = 0; i < KeyStyle.COLOR_SCHEMES.length; i++)
@@ -68,7 +69,7 @@ import "core/keyStyle.js" as KeyStyle
         SettingRow {
             label: I18n.tr("Color Preset")
             description: I18n.tr("keyviz's 14 upstream palettes. Applying one overwrites the primary, secondary, label and border colours.")
-            DankDropdown {
+            DDropdown {
                 id: paletteChoice
                 width: parent.width
                 options: KeyStyle.COLOR_SCHEMES.map(scheme => scheme.name)
@@ -76,11 +77,11 @@ import "core/keyStyle.js" as KeyStyle
             }
             Row {
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: I18n.tr("Apply Palette")
                     onClicked: root.applyValues(KeyStyle.palette(root.paletteIndex(paletteChoice.currentValue)))
                 }
-                DankButton { text: I18n.tr("Randomize Style"); onClicked: root.applyValues(KeyStyle.randomStyle(root.daemon ? root.daemon.pluginData : {})) }
+                DButton { text: I18n.tr("Randomize Style"); onClicked: root.applyValues(KeyStyle.randomStyle(root.daemon ? root.daemon.pluginData : {})) }
             }
         }
     }
