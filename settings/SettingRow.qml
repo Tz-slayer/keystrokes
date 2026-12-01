@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Shared chrome for one settings row, matching the DMS `*SettingPlus` widgets the
 // rest of this plugin's settings are built from:
@@ -73,7 +74,7 @@ Item {
             color: resetArea.containsMouse ? Theme.primaryHoverLight : "transparent"
         }
 
-        DankIcon {
+        DIcon {
             name: "restart_alt"
             size: 16
             color: Theme.primary
@@ -116,7 +117,7 @@ Item {
                     width: Math.min(implicitWidth, parent.width - (infoIcon.visible ? 20 : 0))
                 }
 
-                DankIcon {
+                DIcon {
                     id: infoIcon
                     name: "info"
                     size: 16
@@ -150,7 +151,7 @@ Item {
                 onClicked: root.resetRequested()
             }
 
-            DankTooltipV2 { id: tooltip }
+            DTooltipV2 { id: tooltip }
         }
 
         Column {

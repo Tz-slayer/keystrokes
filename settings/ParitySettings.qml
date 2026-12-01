@@ -4,6 +4,7 @@ import qs.Common
 import qs.Widgets
 import "../dms/widgets"
 import "../core/overlayLayout.js" as OverlayLayout
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -81,7 +82,7 @@ Column {
             description: I18n.tr("Move both margins together.")
             clickable: true
             onClicked: root.setMarginsLinked(!root.marginsLinked)
-            trailingData: DankToggle {
+            trailingData: DToggle {
                 checked: root.marginsLinked
                 onToggled: checked => root.setMarginsLinked(checked)
             }

@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // PluginAbout.qml
 // All-in-one About section: header, GitHub link, and contributors list.
@@ -107,7 +108,7 @@ SettingsCard {
             anchors.centerIn: parent
             visible: root.repoUrl === ""
 
-            DankIcon {
+            DIcon {
                 name: "groups"
                 size: 18
                 color: Theme.surfaceText
